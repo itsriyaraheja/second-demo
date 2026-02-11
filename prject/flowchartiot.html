@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IoT-Based Forensic Evidence Handling Flowchart</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: "default",
+            flowchart: { curve: "basis" }
+        });
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h2>IoT-Based Smart Forensic Evidence Tracking System</h2>
+
+<div class="mermaid">
+graph LR
+
+A[Crime Scene Evidence Collection]
+--> B[IoT Tagging and Initial Capture
+Temperature
+Humidity
+Light
+GPS]
+
+B --> C1[Environmental and Location Sensors
+Temperature
+Humidity
+Light
+GPS]
+
+B --> C2[RFID or NFC Unique ID]
+
+C1 --> D[Automated Data Logging
+Time
+Location
+Sensor Data]
+
+C2 --> D
+
+D --> E[Secure Data Transmission
+LoRaWAN
+Cellular Network]
+
+E --> F[Blockchain Based Central Database]
+
+F --> G1[Transportation Monitoring]
+F --> G2[Laboratory Storage and Analysis]
+F --> G3[Data Integrity and Analytics]
+
+G1 --> H1[Vehicle and Container Sensors
+GPS
+Temperature
+Humidity
+Accelerometer
+Gyroscope
+Door Sensor]
+
+H1 --> I[Automated Chain of Custody
+RFID or NFC
+Biometric Authentication]
+
+I --> F
+
+G2 --> H2[Smart Storage and Access Control
+Temperature
+Humidity
+RFID
+Door Sensor]
+
+H2 --> I2[Analyst Interaction Tracking
+Wearable RFID or NFC
+Biometric Sensor]
+
+I2 --> F
+
+G3 --> H3[AI and ML Anomaly Detection]
+
+H3 --> J[Audit Reports and Court Admissibility]
+
+</div>
+
+</body>
+</html>
+

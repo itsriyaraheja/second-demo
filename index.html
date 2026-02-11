@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outfit Planner MVP</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  #canvasContainer {
+    position: relative;
+    width: 300px;
+    height: 600px;
+    border: 2px solid #333;
+    background-color: #fff;
+  }
+
+  #silhouette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .clothing {
+    position: absolute;
+    width: 140px;
+    left: 80px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  #topItem { top: 120px; }
+  #bottomItem { top: 280px; }
+  #shoesItem { top: 460px; }
+
+  #panels {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+  }
+
+  .panel {
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .panel h3 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .panel img {
+    width: 80px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .panel img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  #resetBtn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #000;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Outfit Planner MVP</h1>
+
+<div id="canvasContainer">
+  <img src="images/silhouette.png" id="silhouette" alt="model">
+  <img id="topItem" class="clothing">
+  <img id="bottomItem" class="clothing">
+  <img id="shoesItem" class="clothing">
+</div>
+
+<button id="resetBtn" onclick="resetOutfit()">Reset Outfit</button>
+
+<div id="panels">
+  <div class="panel">
+    <h3>Tops</h3>
+    <img src="images/tops/top1.png" onclick="selectItem('topItem', this.src)">
+    <img src="images/tops/top2.png" onclick="selectItem('topItem', this.src)">
+    <img src="images/tops/top3.png" onclick="selectItem('topItem', this.src)">
+  </div>
+
+  <div class="panel">
+    <h3>Bottoms</h3>
+    <img src="images/bottoms/bottom1.png" onclick="selectItem('bottomItem', this.src)">
+    <img src="images/bottoms/bottom2.png" onclick="selectItem('bottomItem', this.src)">
+    <img src="images/bottoms/bottom3.png" onclick="selectItem('bottomItem', this.src)">
+  </div>
+
+  <div class="panel">
+    <h3>Shoes</h3>
+    <img src="images/shoes/shoes1.png" onclick="selectItem('shoesItem', this.src)">
+    <img src="images/shoes/shoes2.png" onclick="selectItem('shoesItem', this.src)">
+    <img src="images/shoes/shoes3.png" onclick="selectItem('shoesItem', this.src)">
+  </div>
+</div>
+
+<script>
+  function selectItem(id, src) {
+    const img = document.getElementById(id);
+    img.src = src;
+    img.style.display = 'block';
+  }
+
+  function resetOutfit() {
+    document.getElementById('topItem').src = '';
+    document.getElementById('bottomItem').src = '';
+    document.getElementById('shoesItem').src = '';
+  }
+</script>
+
+</body>
+</html>

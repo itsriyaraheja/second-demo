@@ -1,0 +1,28 @@
+#sebby {
+    color :black;
+    background-color: black;
+    height: 40px;
+    width: 20px;
+}
+#div1 {
+    background-color: red;
+    border-radius: 50%;
+    border-color: red;
+    height: 10px;
+    width: 10px;
+    margin: 5px;
+}
+#div2 {
+    border-radius: 50%;
+    background-color: yellow;
+    height: 10px;
+    width:10px;
+    margin: 5px;
+}
+#div3 {
+    border-radius: 50%;
+    background-color: green;
+    height: 10px;
+    width: 10px;
+    margin: 5px;
+}
